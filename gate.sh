@@ -30,7 +30,25 @@ print("ok   stdlib only")
 PY
 
 echo "== contract tests"
-if python3 -m unittest discover -s tests 2>&1 | tail -n 60; then echo "ok   tests"; else echo "FAIL tests"; fail=1; fi
+if python3 - <<'PYTESTS' 2>&1 | tail -n 60; then
+import sys
+import unittest
+
+suite = unittest.defaultTestLoader.discover("tests")
+result = unittest.TextTestRunner().run(suite)
+if not result.testsRun:
+    print("FAIL no contract tests discovered", file=sys.stderr)
+    sys.exit(1)
+if len(result.skipped) == result.testsRun:
+    print("FAIL all contract tests skipped", file=sys.stderr)
+    sys.exit(1)
+sys.exit(0 if result.wasSuccessful() else 1)
+PYTESTS
+    echo "ok   tests"
+else
+    echo "FAIL tests"
+    fail=1
+fi
 
 if [ "$fail" -eq 0 ]; then
     echo "GATE pass"
