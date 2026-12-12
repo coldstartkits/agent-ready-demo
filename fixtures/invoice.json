@@ -1,0 +1,11 @@
+{
+  "invoice_id": "INV-1042",
+  "currency": "EUR",
+  "lines": [
+    { "sku": "PENS-12", "unit_cents": 1450, "quantity": 5 },
+    { "sku": "NOTE-A5", "unit_cents": 890, "quantity": 0 }
+  ],
+  "seasonal_percent": 15,
+  "loyalty_percent": 10,
+  "tax_percent": 20
+}
