@@ -67,7 +67,7 @@ That is the point. The rules, the tests and the gate catch a one-cent error a ca
 
 ## What this is not
 
-This repository is the demo. The rest of the kit is a 111-slide deck and a 40-page field guide: how to write the contract, what to put in the gate, and the failure modes that keep getting through review. Free samples of both, and the deck itself, are at <https://coldstartstudio.gumroad.com>.
+This repository is the demo. The rest of the kit is a 111-slide deck and a 40-page field guide: how to write the contract, what to put in the gate, and the failure modes that keep getting through review. The deck and the field guide are at <https://coldstartstudio.gumroad.com/l/agent-ready-codebase>, with free samples of both on that page.
 
 ## Licence
 
