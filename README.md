@@ -1,5 +1,7 @@
 # Agent-Ready Codebase, the demo
 
+![tests](https://github.com/coldstartkits/agent-ready-demo/actions/workflows/tests.yml/badge.svg)
+
 A small invoice calculator you can run in ten seconds, in two states: the way most repositories are built, and the way one has to be built before you let an AI coding agent change it.
 
 Read it if you are about to let an agent change code you care about, and you want to see what a gate catches that a careful review does not.

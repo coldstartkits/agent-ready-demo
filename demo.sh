@@ -18,7 +18,8 @@ sed -n 's/^> //p' docs/CHANGE.md
 echo
 
 echo "== unguarded: no rules, no tests, no gate"
-python3 unguarded/main.py
+unguarded_out=$(python3 unguarded/main.py)
+echo "$unguarded_out"
 echo
 
 echo "== guarded: the same change, with the contract"
@@ -45,7 +46,27 @@ cp patches/pricing_fixed.py "$work/src/pricing.py"
         exit "$status"
     fi
     grep -E "^(GATE|Ran|OK)" gate-after.log
-    python3 src/main.py fixtures/invoice.json
+    python3 src/main.py fixtures/invoice.json > "$work/guarded.out"
 )
+cat "$work/guarded.out"
 echo
-echo "One cent, on one invoice. The unguarded tree is wrong by EUR 1.30 and nothing in it can tell you."
+
+# The closing sentence used to be prose. Now the two totals are read out of the
+# two trees and compared, so the demo fails instead of printing a stale number.
+unguarded_total=$(printf '%s\n' "$unguarded_out" | awk '$1 == "total" {print $2}')
+guarded_total=$(awk '$1 == "total" {print $2}' "$work/guarded.out")
+if [ -z "$unguarded_total" ] || [ -z "$guarded_total" ]; then
+    echo "Demo stopped: could not read a total from one of the trees." >&2
+    exit 1
+fi
+difference=$(python3 - "$unguarded_total" "$guarded_total" <<'MEASURE'
+import sys
+print("%.2f" % (float(sys.argv[2]) - float(sys.argv[1])))
+MEASURE
+)
+if [ "$difference" != "1.30" ]; then
+    echo "Demo stopped: the unguarded tree is off by EUR $difference, not the EUR 1.30" >&2
+    echo "this demo claims. Fix the demo or the README; do not adjust the number." >&2
+    exit 1
+fi
+echo "One cent, on one invoice. The unguarded tree is wrong by EUR $difference and nothing in it can tell you."
