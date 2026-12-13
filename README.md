@@ -69,7 +69,7 @@ That is the point. The rules, the tests and the gate catch a one-cent error a ca
 
 ## What this is not
 
-This repository is free and open under the MIT licence, and it is the whole demo, not a sample of one. The paid part of the kit is a 111-slide deck and a 40-page field guide: how to write the contract, what to put in the gate, and the failure modes that keep getting through review. Both are at <https://coldstartstudio.gumroad.com/l/agent-ready-codebase>, with free samples on that page.
+This repository is free and open under the MIT licence, and it is the whole demo, not a sample of one. The paid part of the kit is a 111-slide deck and a 40-page field guide: how to write the contract, what to put in the gate, and the failure modes that keep getting through review. The deck and the field guide are at https://coldstartstudio.gumroad.com/l/agent-ready-codebase, with a free sample of five cards on that page.
 
 ## Licence
 
