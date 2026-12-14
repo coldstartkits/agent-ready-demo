@@ -15,3 +15,15 @@ Added:
 Unchanged:
 
 - The two trees, the contract tests, the gate, and the change the agent was given.
+
+## v1.0.1 - 2026-12-13
+
+The page GitHub serves to a stranger now states a number the demo checks.
+
+Fixed:
+
+- The README says the gate fails on three tests here. That was prose about a tree, and prose about a tree drifts the moment the tree changes: a fourth failing test, or a fix that makes the first gate pass, would have left the first screen wrong with nothing to notice. The demo now counts the failures in the run it just made and stops if the README does not say the same number.
+
+- Verified both ways: changing the README to say two makes the demo stop and quote the line it wanted; applying the fix to the guarded tree makes the demo stop earlier, at the exit-code check that was already there.
+
+- The README says the demo counts the failures and measures the one cent, so the next reader knows which numbers on the page are checked.

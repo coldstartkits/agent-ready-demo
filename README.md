@@ -15,6 +15,8 @@ No dependencies. Python 3.9 or newer.
 
 **The gate is red on purpose.** `./gate.sh` fails on three tests here, and that is the demonstration, not a broken download. `src/pricing.py` holds an agent's version of the loyalty discount, and it breaks the rounding contract in `AGENTS.md`. `./demo.sh` shows the unguarded tree, the failure, and the fix. `./demo.sh --fix` leaves you a green tree.
 
+The demo counts the failures and reads that number back out of this page, and it measures the one cent rather than quoting it. If the tree stops failing on three tests, or stops being off by EUR 1.30, the demo fails instead of this page going quietly stale.
+
 ## What you are looking at
 
 ```

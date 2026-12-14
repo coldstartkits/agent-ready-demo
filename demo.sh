@@ -33,6 +33,29 @@ if [ "$status" -ne "$expected_before" ]; then
 fi
 echo
 
+# The README is the file GitHub serves to a stranger, and it states a number:
+# how many contract tests the gate fails on. That number was prose, and prose
+# about a tree drifts the moment the tree changes. This reads it back out of
+# the run that just happened.
+failing=$(grep -c '^FAIL: ' "$work/gate-before.log" || true)
+case "$failing" in
+    0) word=zero ;;
+    1) word=one ;;
+    2) word=two ;;
+    3) word=three ;;
+    4) word=four ;;
+    5) word=five ;;
+    6) word=six ;;
+    *) word="$failing" ;;
+esac
+if ! grep -q "fails on $word tests here" README.md; then
+    echo "Demo stopped: the gate fails on $failing test(s) and README.md does not say" >&2
+    echo "\"fails on $word tests here\". Fix the README or the tree; do not adjust the check." >&2
+    exit 1
+fi
+echo "README says the gate fails on $word tests; this run failed on $failing."
+echo
+
 echo "== the fix the gate demands, applied to a copy"
 cp -r AGENTS.md gate.sh src tests fixtures "$work"/
 cp patches/pricing_fixed.py "$work/src/pricing.py"
