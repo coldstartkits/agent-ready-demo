@@ -27,3 +27,15 @@ Fixed:
 - Verified both ways: changing the README to say two makes the demo stop and quote the line it wanted; applying the fix to the guarded tree makes the demo stop earlier, at the exit-code check that was already there.
 
 - The README says the demo counts the failures and measures the one cent, so the next reader knows which numbers on the page are checked.
+
+## v1.0.2 - 2026-12-13
+
+The list of failing tests on the first screen is checked too.
+
+Added:
+
+- The README lists the three failing tests with their assertion numbers. Those are claims about a tree, and a count that still matches while the numbers underneath it have moved is still a page that lies. The demo now reads every listed failure out of the README and checks the name and both numbers against the run it just made.
+
+- Verified by changing one number in the README: the demo stops and says which claim the run disagrees with.
+
+- The README says which of its numbers are checked, so a reader knows the page is measured rather than remembered.

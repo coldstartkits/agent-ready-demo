@@ -54,6 +54,31 @@ if ! grep -q "fails on $word tests here" README.md; then
     exit 1
 fi
 echo "README says the gate fails on $word tests; this run failed on $failing."
+
+# The page also lists the three failures with their numbers. A count that
+# matches while the numbers underneath it have drifted is still a page that
+# lies, so each listed failure and its two numbers are checked against the log.
+python3 - "$work/gate-before.log" README.md <<'CHECK' || exit 1
+import re
+import sys
+
+log = open(sys.argv[1], encoding="utf-8").read()
+readme = open(sys.argv[2], encoding="utf-8").read()
+claimed = re.findall(r"^FAIL: (test_\w+)\s+(\d+ != \d+)$", readme, re.M)
+if not claimed:
+    print("Demo stopped: the README lists no failing tests, and it used to.", file=sys.stderr)
+    sys.exit(1)
+for name, numbers in claimed:
+    if name not in log:
+        print("Demo stopped: the README lists %s and this run did not fail it." % name,
+              file=sys.stderr)
+        sys.exit(1)
+    if numbers not in log:
+        print("Demo stopped: the README says %s fails with %s and this run disagrees."
+              % (name, numbers), file=sys.stderr)
+        sys.exit(1)
+print("README lists %d failing tests; every name and both numbers match this run." % len(claimed))
+CHECK
 echo
 
 echo "== the fix the gate demands, applied to a copy"
