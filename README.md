@@ -1,19 +1,19 @@
-# Agent-Ready Codebase, the demo
+# Agent-Ready Codebase: a runnable contract gate
 
 ![tests](https://github.com/coldstartkits/agent-ready-demo/actions/workflows/tests.yml/badge.svg)
 
-A small invoice calculator you can run in ten seconds, in two states: the way most repositories are built, and the way one has to be built before you let an AI coding agent change it.
+A free, open-source example of a test gate for code that AI agents edit. It uses a small invoice calculator to show how contract tests catch a rounding error that changes what a customer pays.
 
-Read it if you are about to let an agent change code you care about, and you want to see what a gate catches that a careful review does not.
+Run it with Bash and Python 3.9 or newer. No packages to install.
 
-No dependencies. Python 3.9 or newer.
-
-```
-./demo.sh          # the whole argument, in one run
-./gate.sh          # the gate, on the guarded tree
+```sh
+./demo.sh          # compare the unguarded, failing and fixed runs
+./gate.sh          # run the gate on the checked-out tree
 ```
 
-**The gate is red on purpose.** `./gate.sh` fails on three tests here, and that is the demonstration, not a broken download. `src/pricing.py` holds an agent's version of the loyalty discount, and it breaks the rounding contract in `AGENTS.md`. `./demo.sh` shows the unguarded tree, the failure, and the fix. `./demo.sh --fix` leaves you a green tree.
+[Read the demo script](demo.sh) or [read the gate](gate.sh) to see how the checks work. The default demo applies the fix to a temporary copy, leaving the checked-out code unchanged.
+
+**The gate is red on purpose.** `./gate.sh` fails on three tests here, and that is the demonstration, not a broken download. `src/pricing.py` holds an agent's version of the loyalty discount, and it breaks the rounding contract in `AGENTS.md`. `./demo.sh` shows the unguarded tree, the failure, and the fix. The demo succeeds only if the fixed run passes the gate.
 
 The demo counts the failures, checks every failing test and both of its numbers against the list below, and measures the one cent rather than quoting it. If the tree stops failing on three tests, or one of those numbers moves, or the difference stops being EUR 1.30, the demo fails instead of this page going quietly stale.
 
@@ -63,17 +63,20 @@ All three are the same defect: the discount uses `round()` on a float, which is 
 
 That is the point. The rules, the tests and the gate catch a one-cent error a careful human reviewer would read past.
 
-```
-./demo.sh --fix    # apply the fix and watch the same gate go green
+To keep the fix locally, copy the [corrected pricing module](patches/pricing_fixed.py) into `src` and run the gate again:
+
+```sh
+cp patches/pricing_fixed.py src/pricing.py
+./gate.sh
 ```
 
 ## Why the gate and not the rules
 
 `AGENTS.md` states the contract. An agent can ignore a document. It cannot ignore a failing test, if the gate is the only way a change is allowed to land. Rules tell an agent what you want; the gate decides what is true.
 
-## What this is not
+## Use it in your own project
 
-This repository is free and open under the MIT licence, and it is the whole demo, not a sample of one. The paid part of the kit is a 111-slide deck and a 40-page field guide: how to write the contract, what to put in the gate, and the failure modes that keep getting through review. The deck and the field guide are at https://coldstartstudio.gumroad.com/l/agent-ready-codebase, with a free sample of five cards on that page.
+Start with the [contract in `AGENTS.md`](AGENTS.md), the [contract tests](tests/test_pricing.py), and the [gate script](gate.sh). Replace the invoice rules and import checks with ones your project actually needs. The gate checks this example's rules; it is not a general safety check or a Git hook.
 
 ## Licence
 
